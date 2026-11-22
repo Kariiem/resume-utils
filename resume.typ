@@ -107,11 +107,14 @@
     "August 2025 - Present",
     organization: [Sonnen],
   )[
-    - Designed and extended CQRS/Event-Sourcing workflows using Commanded: introduced new commands/events and updated projectors and process managers to support cross-service domain logic.
-    - Resolved a production aggregate state bug by redesigning event emission (two-event sequencing) to correctly handle timeouts and prevent incorrect state replacement involving Oban jobs.
-    - Re-architected JSON logging pipeline to align with OTP 26+ logger handler,filter,formatter model, adding structured metadata for Phoenix/Plug requests.
-    - Diagnosed and eliminated shutdown race conditions between dynamic supervisors and PubSub processes.
-    - Designed and implemented a reusable RabbitMQ client library with explicit producer/consumer behaviours and blocked-connection handling via Phoenix.PubSub state broadcasting.
+    - Designed and extended CQRS/Event-Sourcing workflows using Commanded: introduced new commands/events and updated projectors and process managers to support cross-service domain logic, including partner-facing site configuration (high-tariff windows) and partial-success battery onboarding from TSV uploads.
+    - Fixed production state bugs in event-sourced aggregates: redesigned event emission (two-event sequencing) to handle timeouts without incorrect state replacement involving Oban jobs, repaired charger-commissioning timeout handling, and resolved a data-integrity bug that left two active sites for one battery.
+    - Extracted the shared RabbitMQ client of two services into a reusable library with explicit producer/consumer behaviours and blocked-connection handling via Phoenix.PubSub; fixed a DOWN/continue race in consumers and producers, and propagated device error codes from the portal API back over RabbitMQ.
+    - Eliminated shutdown race conditions between dynamic supervisors and PubSub processes, and rolled a graceful-shutdown library out across services (33 files).
+    - Reworked the JSON logging pipeline (70 files) to the OTP 26+ logger handler/filter/formatter model, replacing a custom formatter with a Telemetry handler and structured Phoenix/Plug request metadata; extracted a shared monitoring library (99 files) from two services.
+    - Built single-module battery cell-pack support in the time-series API, computing historical data with a TimescaleDB continuous aggregate (`time_bucket`).
+    - Load-tested the battery-optimization API with Locust (100 concurrent users, 0 failures, ~45 ms average) and root-caused flaky integration tests: an infeasible MILP (HiGHS) from a big-M constant, plus seed-dependent test failures, verified over 10,000 repeated runs.
+    - Cut alert noise by sending Sentry alerts for Oban jobs only on the final attempt; hardened dependencies by patching CVEs (cowlib, cowboy, plug) and migrating HTTP clients from Hackney to Finch.
   ]
   #entry(
     "Parse error recovery and incrementality for GHC",
@@ -119,11 +122,9 @@
     organization: [Haskell.org (GSoC 2024)],
     url: "https://summerofcode.withgoogle.com/archive/2024/projects/3tNBjwL4",
   )[
-    - GHC (Glasgow Haskell Compiler) is a state-of-the-art Haskell compiler, it's divided into several stages: parser, renamer, typechecker, desugarer and code gen.
-    - GHC's parser is not fault-tolerant, so any parsing error causes the whole compilation pipeline to fail, this affects the programming experience, since it leads to longer modify-compile-correct cycles.
-    - The project included two parts, the happy parser generator, and GHC's grammar file (happy user).
-    - A form of recovery, namely resumable parsing was implemented in happy parser generator. It had to be modified so upon encountring an error, it shifts a ‘catch‘ token to the parsing stack, to determine where to resume parsing the grammar author should handle ‘catch‘ explicitly in the grammar.
-    - The grammar file was modified to accept ‘catch‘ token in positions where we want to resume parsing and where parsing can be recovered by the surrounding context.
+    - GHC's parser is not fault-tolerant: a single syntax error aborts the whole compilation pipeline, lengthening modify-compile-correct cycles. The project added resumable parsing to the Happy parser generator and to GHC's grammar (a Happy user).
+    - Implemented error recovery in Happy: on a parse error the parser shifts a `catch` token, so grammar authors mark explicit resume points; updated GHC's grammar to accept `catch` where the surrounding context allows recovery.
+    - Upstream to Happy (3 merged PRs): removed the legacy non-Array code-generation target and the non-GHC mode (~560 lines of conditional code), and refactored `happyDoActions` into smaller functions while moving the parsing tables to 32-bit integers.
   ]
   #entry(
     "Improving FreeBSD User Emulation of the Armv7 Architecture",
@@ -131,12 +132,13 @@
     organization: [QEMU.org (GSoC 2023)],
     url: "https://summerofcode.withgoogle.com/programs/2023/projects/nPd0n4mh",
   )[
-    - FreeBSD User is the name of the QEMU submodule for FreeBSD OS.
-    - To improve the Armv7 emulation, a set of syscalls needed to be implemented in FreeBSD User. Issuing a syscall in the guest OS works by translating the addresses of the input parameters from the QEMU address space to the host address space, call the corresponding syscall on the host, then copy the output parameters, if any, to the QEMU address space.
-    - The goal was to get a simple C++ hello-world program to compile and run inside an armv7 jail hosted on an amd64 machine using clang.
+    - Extended `bsd-user`, QEMU's user-mode emulator for FreeBSD binaries, to improve Armv7 emulation. The goal was a C++ hello-world compiled with clang running in an armv7 jail hosted on an amd64 machine.
+    - Each guest syscall is emulated by translating the guest's input addresses to host addresses, calling the host syscall, then copying any output parameters back to guest memory.
+    - Upstreamed 7 commits to QEMU: implemented `execve`/`fexecve`, `shm_open2` and `madvise`, `get_filename_from_fd`, `rfork` vfork semantics (`TARGET_RFSPAWN`) with an `RLIM_INFINITY` fix, and wired `os-stat.c` and `bsd-mem.c` into the build.
   ]
 ]
 
+#pagebreak()
 #section("PROJECTS")[
   #entry(
     "Lang",
