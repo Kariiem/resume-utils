@@ -92,4 +92,14 @@
 
     emph[BSc. Computer Engineering, Grade: Excellent], emph[Cairo, Egypt],
   )
+  #v(8pt)
+  #entry(
+    "Self-study: Real Analysis (Terence Tao, Analysis I)",
+    "2020",
+    url: "https://teorth.github.io/tao-web/analysis-i.html#:~:text=Antonio%20Lara%20Ben%C3%ADtez-,Karim%20Taha,-Kent%20Van%20Vels",
+    project: true,
+  )[
+    - Solved every exercise: built the naturals, integers, rationals and reals from the Peano axioms and axiomatic set theory (with choice), then proved limits, series, ε-δ continuity, differentiation and Riemann integration.
+    - Credited by Terence Tao among the book's contributors for corrections.
+  ]
 ]

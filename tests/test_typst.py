@@ -35,8 +35,20 @@ def source_expectations(source_name):
     sections = {}
     for title, body in zip(parts[1::2], parts[2::2]):
         entries = []
-        if "#entry(" in body:
-            for entry in body.split("#entry(")[1:]:
+        # Text before the first entry: education's grid cells, the three
+        # literal skill rows, or the summary paragraph.
+        prefix, *entry_sources = body.split("#entry(")
+        cells = re.findall(r"\[([^\[\]\n]+)\]", prefix)
+        labels = re.findall(r"^\s*\*([^*\n]+)\* ([^\n]+)", prefix, re.M)
+        if cells:
+            entries.append(cells)
+        elif labels:
+            for label, value in labels:
+                entries.append([label + " " + value.rstrip().removesuffix("\\").rstrip()])
+        elif not entry_sources:
+            entries.append([body.strip().removesuffix("]").strip()])
+        if entry_sources:
+            for entry in entry_sources:
                 header, content = entry.split(")[", 1)
                 fields = re.findall(r'"([^"]+)"', header)
                 fragments = [field for field in fields if not field.startswith("https://")]
@@ -47,18 +59,6 @@ def source_expectations(source_name):
                 if not bullets:
                     raise ValueError(f"No bullets found in {fragments[0]}")
                 entries.append(fragments + bullets)
-        else:
-            # Education's grid cells, or the three literal skill rows.
-            cells = re.findall(r"\[([^\[\]\n]+)\]", body)
-            labels = re.findall(r"^\s*\*([^*\n]+)\* ([^\n]+)", body, re.M)
-            if cells:
-                entries.append(cells)
-            elif labels:
-                for label, value in labels:
-                    entries.append([label + " " + value.rstrip().removesuffix("\\").rstrip()])
-            else:
-                # The summary: one plain paragraph.
-                entries.append([body.strip().removesuffix("]").strip()])
         if not entries:
             raise ValueError(f"No entries found in {title}")
         sections[title] = entries

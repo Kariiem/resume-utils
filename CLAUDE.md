@@ -65,6 +65,11 @@ the tests. Commit the regenerated PDFs with the source.
   "toward", not as finished.
 - JavaScript/TypeScript were removed on purpose (only there for ATS keyword matching).
 - Python stays in Languages (confirmed), even with no Python bullet.
+- 2020 self-study (COVID stay-home): Terence Tao's Analysis I, every exercise solved
+  (paper notebooks). Tao's book page lists Karim under "Contributors" ("Thanks to all
+  those who have contributed corrections"); per-erratum credit isn't shown, so say
+  "credited ... for corrections", nothing more specific. Lives as an entry under
+  EDUCATION (not Research/Volunteer).
 - Locust load testing was removed on purpose (the user doesn't want to showcase that
   Python work); don't bring it back.
 - Frame the candidate as mid-level, not senior.
