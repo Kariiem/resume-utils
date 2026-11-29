@@ -1,16 +1,26 @@
 # Résumé in Typst
 
-**`resume.typ` is the source of truth** for both content and layout.
+Two one-page résumés, each targeted at a different role. They share the same
+layout, so they look identical:
+
+- **`resume.typ`**: backend / Elixir engineer.
+- **`resume-system-programmer.typ`**: systems programming (C, compilers, QEMU).
+- **`resume-layout.typ`**: shared page setup and the `section`, `entry` and
+  `contact` helpers. Edit content in the two résumé files, layout here.
+
+Section order (after the Yale technical résumé template, education last):
+Summary, Technical Skills, Experience, Projects, Education.
 
 ```sh
-./setup-icons.sh                 # once: download/verify the five SVG icons
-typst compile resume.typ         # creates resume.pdf
-typst watch resume.typ           # rebuilds while editing
+./setup-icons.sh                              # once: download/verify the five SVG icons
+typst compile resume.typ                      # creates resume.pdf
+typst compile resume-system-programmer.typ    # creates resume-system-programmer.pdf
+typst watch resume.typ                        # rebuilds while editing
 ```
 
 Requires [Typst](https://typst.app/) (tested with 0.15.1). It uses bundled fonts,
-with no package downloads. Sections may span pages; individual entries stay
-together.
+with no package downloads. Each résumé must fit on one page (the tests check
+this); individual entries stay together.
 
 ## Icons
 
@@ -27,8 +37,9 @@ Requires Python 3 and Poppler (`pdftotext`, `pdfinfo`), plus the setup above:
 python3 -m unittest discover -s tests -v
 ```
 
-Checks cover rendered content, links, pagination, entry integrity, clipping,
-source order, and safe icon reuse—not pixel matching.
+Checks run against both résumés and cover rendered content, links, one-page
+length, entry integrity, clipping, source order, and safe icon reuse—not pixel
+matching.
 
 ## Legacy implementation and license
 

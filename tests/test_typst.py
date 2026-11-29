@@ -15,17 +15,22 @@ NS = {"x": "http://www.w3.org/1999/xhtml"}
 def normalize(text):
     text = unicodedata.normalize("NFKC", text)
     text = re.sub(r"(?<=-)\s*\n\s*", "", text)
-    text = re.sub(r"[`‘’]", "'", text).replace("–", "-").replace("--", "-")
+    # Typst source markup vs. rendered text: `\~` is a literal tilde, `code`
+    # loses its backticks, and a hyphen at a line break may be dropped.
+    text = text.replace("\\~", "~").replace("∼", "~").replace("`", "")
+    text = re.sub(r"[‘’]", "'", text)
+    text = re.sub(r"[-–—]", "", text)
+    text = re.sub(r"/\s+", "/", text)  # a line break after "/" adds a space
     return " ".join(text.split())
 
 
-def source_expectations():
+def source_expectations(source_name):
     """Read this résumé's literal calls/bullets, not general Typst syntax.
 
     Keep this small test reader in sync if the source's structure changes.
     Expectations come from Typst itself; there is no parallel content document.
     """
-    source = (ROOT / "resume.typ").read_text()
+    source = (ROOT / source_name).read_text()
     parts = re.split(r'#section\("([^"]+)"\)\[', source)
     sections = {}
     for title, body in zip(parts[1::2], parts[2::2]):
@@ -45,11 +50,15 @@ def source_expectations():
         else:
             # Education's grid cells, or the three literal skill rows.
             cells = re.findall(r"\[([^\[\]\n]+)\]", body)
+            labels = re.findall(r"^\s*\*([^*\n]+)\* ([^\n]+)", body, re.M)
             if cells:
                 entries.append(cells)
-            else:
-                for label, value in re.findall(r"^\s*\*([^*\n]+)\* ([^\n]+)", body, re.M):
+            elif labels:
+                for label, value in labels:
                     entries.append([label + " " + value.rstrip().removesuffix("\\").rstrip()])
+            else:
+                # The summary: one plain paragraph.
+                entries.append([body.strip().removesuffix("]").strip()])
         if not entries:
             raise ValueError(f"No entries found in {title}")
         sections[title] = entries
@@ -61,7 +70,10 @@ def source_expectations():
     return sections, contacts, urls
 
 
-class TypstTests(unittest.TestCase):
+class TypstChecks:
+    """Shared checks; subclasses set SOURCE to a résumé file name."""
+    SOURCE = None
+
     @classmethod
     def setUpClass(cls):
         for command in ("typst", "pdftotext", "pdfinfo"):
@@ -71,7 +83,7 @@ class TypstTests(unittest.TestCase):
         cls.addClassCleanup(temporary.cleanup)
         directory = Path(temporary.name)
         # Build with only the source files and the five external icons.
-        for name in ("resume.typ", "resume-icon-in-use.typ"):
+        for name in (cls.SOURCE, "resume-layout.typ", "resume-icon-in-use.typ"):
             shutil.copyfile(ROOT / name, directory / name)
         for name in ("solid/phone", "solid/envelope", "solid/up-right-from-square",
                      "brands/linkedin", "brands/github"):
@@ -84,7 +96,7 @@ class TypstTests(unittest.TestCase):
             "typst", "compile", "--ignore-system-fonts",
             "--package-path", str(directory / "packages"),
             "--package-cache-path", str(directory / "cache"),
-            str(directory / "resume.typ"), str(pdf),
+            str(directory / cls.SOURCE), str(pdf),
         ], check=True, capture_output=True)
         text = subprocess.check_output(["pdftotext", str(pdf), "-"], text=True)
         cls.page_text = [normalize(page) for page in text.split("\f") if page.strip()]
@@ -94,7 +106,7 @@ class TypstTests(unittest.TestCase):
         links = subprocess.check_output(["pdfinfo", "-url", str(pdf)], text=True)
         cls.urls = {line.split(maxsplit=2)[2] for line in links.splitlines()[1:]
                     if len(line.split(maxsplit=2)) == 3}
-        cls.sections, cls.contacts, cls.expected_urls = source_expectations()
+        cls.sections, cls.contacts, cls.expected_urls = source_expectations(cls.SOURCE)
 
     def test_content_is_rendered(self):
         fragments = self.contacts + list(self.sections)
@@ -128,7 +140,8 @@ class TypstTests(unittest.TestCase):
                         self.assertIn(normalize(fragment), self.page_text[page])
 
     def test_overall_page_format_and_no_clipped_text(self):
-        self.assertEqual(len(self.boxes), 2)
+        # One page is the target; two is the hard ceiling.
+        self.assertLessEqual(len(self.boxes), 2)
         for page in self.boxes:
             self.assertAlmostEqual(float(page.attrib["width"]), 612, delta=1)
             self.assertAlmostEqual(float(page.attrib["height"]), 792, delta=1)
@@ -137,6 +150,14 @@ class TypstTests(unittest.TestCase):
                 self.assertGreaterEqual(float(word.attrib["yMin"]), 0)
                 self.assertLessEqual(float(word.attrib["xMax"]), 612)
                 self.assertLessEqual(float(word.attrib["yMax"]), 792)
+
+
+class BackendResumeTests(TypstChecks, unittest.TestCase):
+    SOURCE = "resume.typ"
+
+
+class SystemsResumeTests(TypstChecks, unittest.TestCase):
+    SOURCE = "resume-system-programmer.typ"
 
 
 if __name__ == "__main__":

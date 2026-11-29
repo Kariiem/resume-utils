@@ -1,4 +1,4 @@
-// Only the icons used by resume.typ. SVG files are read at compile time.
+// Only the icons used by the résumés (via resume-layout.typ). SVG files are read at compile time.
 // Font Awesome Free: https://fontawesome.com/license/free (icons: CC BY 4.0).
 // Keep the downloaded distribution's LICENSE.txt alongside these assets.
 #let icon-files = (
