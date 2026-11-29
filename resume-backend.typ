@@ -1,7 +1,7 @@
-// Backend / Elixir résumé. Edit this file directly for content;
+// Backend / distributed systems résumé. Edit this file directly for content;
 // shared layout lives in resume-layout.typ.
 // No package imports or system font installation required.
-// Compile: typst compile resume.typ
+// Compile: typst compile resume-backend.typ
 #import "resume-layout.typ": *
 #show: resume.with(title: "Karim Taha — Resume")
 
@@ -28,13 +28,13 @@
 ]
 
 #section("SUMMARY")[
-  Backend engineer with 2+ years of professional experience building event-sourced Elixir/OTP services (Commanded, Oban, RabbitMQ, PostgreSQL/TimescaleDB) in production, plus two paid Google Summer of Code contracts (GHC, QEMU).
+  Backend engineer with 2+ years of professional experience building distributed, event-driven systems: event sourcing/CQRS, message queues, background jobs, fault-tolerant concurrency and observability on PostgreSQL, in production with Elixir/OTP. Two paid Google Summer of Code contracts in compilers (GHC) and emulation (QEMU).
 ]
 
 #section("TECHNICAL SKILLS")[
-  *Languages:* Elixir, Haskell, C/C++, Python, SQL \
-  *Tools:* OTP, Phoenix, Commanded, Oban, RabbitMQ, PostgreSQL/TimescaleDB, Telemetry, Sentry, Git, Linux \
-  *Skills:* CQRS/Event Sourcing, message queues, observability
+  *Languages & frameworks:* Elixir/OTP, Phoenix, Commanded, Oban, SQL, Python, Haskell, C/C++ \
+  *Infrastructure:* PostgreSQL, TimescaleDB, Redis, RabbitMQ, Kafka, Docker, Kubernetes, CI/CD, Sentry, Git, Linux \
+  *Skills:* distributed systems, microservices, event-driven architecture, CQRS/ES, REST APIs, unit/integration testing
 ]
 
 #section("EXPERIENCE")[
@@ -45,7 +45,7 @@
   )[
     - Designed CQRS/ES workflows in Commanded (commands, events, projectors, process managers) for partner-facing site configuration (high-tariff windows) and partial-success battery onboarding from TSV uploads.
     - Fixed production state bugs in event-sourced aggregates: two-event sequencing so Oban-driven timeouts no longer replace state, charger-commissioning timeouts, and a bug leaving two active sites for one battery.
-    - Extracted two services' RabbitMQ client into a shared library (producer/consumer behaviours, blocked-connection handling via Phoenix.PubSub); fixed a DOWN/continue race; propagated device error codes over RabbitMQ.
+    - Extracted two microservices' RabbitMQ client into a shared library (producer/consumer behaviours, blocked-connection handling via Phoenix.PubSub); fixed a DOWN/continue race; propagated device error codes back.
     - Fixed shutdown races between dynamic supervisors and PubSub processes with a shared graceful-shutdown library.
     - Moved JSON logging to the OTP 26+ logger handler/filter/formatter model with Telemetry and Phoenix/Plug request metadata; extracted a shared monitoring library from two services.
     - Root-caused flaky integration tests in the battery-optimization API (an infeasible HiGHS MILP from a big-M constant, plus seed-dependent failures), verified over 10,000 runs.

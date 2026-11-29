@@ -1,4 +1,4 @@
-// Shared layout for resume.typ and resume-system-programmer.typ.
+// Shared layout for resume-backend.typ and resume-system-programmer.typ.
 // Usage: #import "resume-layout.typ": *  then  #show: resume.with(title: "...")
 #import "resume-icon-in-use.typ": icon
 

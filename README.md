@@ -3,7 +3,7 @@
 Two one-page résumés, each targeted at a different role. They share the same
 layout, so they look identical:
 
-- **`resume.typ`**: backend / Elixir engineer.
+- **`resume-backend.typ`**: backend / distributed systems engineer (Elixir/OTP in production).
 - **`resume-system-programmer.typ`**: systems programming (C, compilers, QEMU).
 - **`resume-layout.typ`**: shared page setup and the `section`, `entry` and
   `contact` helpers. Edit content in the two résumé files, layout here.
@@ -13,9 +13,9 @@ Summary, Technical Skills, Experience, Projects, Education.
 
 ```sh
 ./setup-icons.sh                              # once: download/verify the five SVG icons
-typst compile resume.typ                      # creates resume.pdf
+typst compile resume-backend.typ              # creates resume-backend.pdf
 typst compile resume-system-programmer.typ    # creates resume-system-programmer.pdf
-typst watch resume.typ                        # rebuilds while editing
+typst watch resume-backend.typ                # rebuilds while editing
 ```
 
 Requires [Typst](https://typst.app/) (tested with 0.15.1). It uses bundled fonts,

@@ -91,7 +91,7 @@ class TypstChecks:
             target = directory / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / relative, target)
-        pdf = directory / "resume.pdf"
+        pdf = directory / "resume.pdf"  # name of the temporary build output
         subprocess.run([
             "typst", "compile", "--ignore-system-fonts",
             "--package-path", str(directory / "packages"),
@@ -153,7 +153,7 @@ class TypstChecks:
 
 
 class BackendResumeTests(TypstChecks, unittest.TestCase):
-    SOURCE = "resume.typ"
+    SOURCE = "resume-backend.typ"
 
 
 class SystemsResumeTests(TypstChecks, unittest.TestCase):
