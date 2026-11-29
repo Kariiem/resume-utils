@@ -73,6 +73,15 @@ the tests. Commit the regenerated PDFs with the source.
 - Locust load testing was removed on purpose (the user doesn't want to showcase that
   Python work); don't bring it back.
 - Frame the candidate as mid-level, not senior.
+- No file counts ("(33 files)" etc.) in bullets: the user finds them amateurish.
+- ccm (github.com/Kariiem/ccm, public, 2025): header-only C build system modeled on
+  Zig's build system. In PROJECTS on both résumés (backend: 1 bullet; systems: 2).
+  The -MMD header tracking in its README is future work, never claim it.
+- Projects: backend = ccm + Lang; systems = ccm + Lang + VHDL processor (the user
+  wants VHDL kept). Search engine and RSA were dropped.
+- Never list the user's Elixir side projects (Raylixir, Todo-app-api,
+  Erlang-OTP-simple-games: the user calls them trashy) or the Kotlin cable-* apps
+  (cablemouse, cable-cam: written by Claude, the user only architected them).
 - Add no new facts or numbers without the user confirming them.
 
 ## Review persona

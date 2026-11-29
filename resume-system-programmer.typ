@@ -43,10 +43,10 @@
     "August 2025 - Present",
     organization: [sonnen GmbH — home battery storage and virtual power plants (VPP)],
   )[
-    - Eliminated shutdown races between dynamic supervisors and PubSub processes and rolled a graceful-shutdown library out across services (33 files).
+    - Fixed shutdown races between dynamic supervisors and PubSub processes with a shared graceful-shutdown library.
     - Extracted two services' RabbitMQ client into a shared library with explicit producer/consumer behaviours and blocked-connection handling; fixed a DOWN/continue race in consumers and producers.
     - Root-caused flaky tests over 10,000 runs: an infeasible HiGHS MILP (big-M constant) and seed-dependent failures.
-    - Fixed production state bugs in event-sourced aggregates by redesigning event emission (two-event sequencing) around timeouts; moved JSON logging (70 files) to the OTP 26+ logger handler/filter/formatter model.
+    - Fixed production state bugs in event-sourced aggregates by redesigning event emission (two-event sequencing) around timeouts; moved JSON logging to the OTP 26+ logger handler/filter/formatter model.
   ]
   #entry(
     "Parse error recovery and incrementality for GHC",
@@ -54,8 +54,7 @@
     organization: [Haskell.org — Google Summer of Code 2024 (paid contract)],
     url: "https://summerofcode.withgoogle.com/archive/2024/projects/3tNBjwL4",
   )[
-    - Built fault-tolerant parsing for GHC, so a single syntax error need not abort the whole compilation pipeline.
-    - On a parse error the generated parser shifts a catch token, so grammar authors mark explicit resume points; updated GHC's grammar to accept catch where the surrounding context allows recovery.
+    - Built fault-tolerant parsing for GHC: resume points in GHC's grammar accept Happy's catch token, so a single syntax error need not abort the whole compilation pipeline.
     - Rewrote Happy's fixed-point/closure computations; merged 3 PRs removing deprecated flags and dead code (legacy non-Array target, non-GHC mode, \~560 lines), splitting happyDoActions and moving tables to 32-bit integers.
   ]
   #entry(
@@ -65,20 +64,28 @@
     url: "https://summerofcode.withgoogle.com/programs/2023/projects/nPd0n4mh",
   )[
     - Extended QEMU's FreeBSD user-mode emulator (bsd-user) toward running Armv7 FreeBSD binaries on amd64 hosts.
-    - Emulated guest syscalls by translating guest addresses to host addresses, calling the host syscall, and copying output parameters back to guest memory.
+    - Emulated guest syscalls: translate guest addresses to host, call the host syscall, copy outputs back.
     - Upstreamed 7 commits: execve/fexecve, shm_open2, madvise, get_filename_from_fd, rfork vfork semantics (TARGET_RFSPAWN) with an RLIM_INFINITY fix, and build wiring for os-stat.c and bsd-mem.c.
   ]
 ]
 
 #section("PROJECTS")[
   #entry(
+    "ccm",
+    "2025",
+    url: "https://github.com/Kariiem/ccm",
+    project: true,
+  )[
+    - Header-only C build system, configured in C and modeled on Zig's, whose build script recompiles itself.
+    - Runs out-of-date targets (topological sort with cycle detection; mtime and command-hash checks) as parallel compiler jobs through fork, non-blocking pipes and a poll/waitpid event loop, stopping on the first failure.
+  ]
+  #entry(
     "Lang",
     "May 2023",
     url: "https://github.com/Kariiem/Compiler",
     project: true,
   )[
-    - Compiler in C for a statically typed, expression-based language, with a flex/bison front end.
-    - Staged back end: symbol-table construction, type checking and code generation.
+    - Compiler in C for a statically typed, expression-based language: flex/bison front end, type checking, code generation.
   ]
   #entry(
     "VHDL Pipelined-Processor",
@@ -86,8 +93,7 @@
     url: "https://github.com/EssamWisam/Pipelined-AMD-Ryzen-9",
     project: true,
   )[
-    - 5-stage pipelined Harvard processor in VHDL (ModelSim): RISC-like ISA, 8 general registers, PC and SP.
-    - 1 MB word-addressable memory of 16-bit words and a 32-bit data bus.
+    - 5-stage pipelined Harvard processor in VHDL (ModelSim) with a RISC-like ISA and 8 general registers.
   ]
 ]
 

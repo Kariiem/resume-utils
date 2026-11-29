@@ -28,7 +28,7 @@
 ]
 
 #section("SUMMARY")[
-  Backend engineer with 2+ years of professional experience building event-sourced Elixir/OTP services (Commanded, Oban, RabbitMQ, PostgreSQL/TimescaleDB) in production. Two paid Google Summer of Code contracts in compilers (GHC/Happy) and emulation (QEMU).
+  Backend engineer with 2+ years of professional experience building event-sourced Elixir/OTP services (Commanded, Oban, RabbitMQ, PostgreSQL/TimescaleDB) in production, plus two paid Google Summer of Code contracts (GHC, QEMU).
 ]
 
 #section("TECHNICAL SKILLS")[
@@ -46,8 +46,8 @@
     - Designed CQRS/ES workflows in Commanded (commands, events, projectors, process managers) for partner-facing site configuration (high-tariff windows) and partial-success battery onboarding from TSV uploads.
     - Fixed production state bugs in event-sourced aggregates: two-event sequencing so Oban-driven timeouts no longer replace state, charger-commissioning timeouts, and a bug leaving two active sites for one battery.
     - Extracted two services' RabbitMQ client into a shared library (producer/consumer behaviours, blocked-connection handling via Phoenix.PubSub); fixed a DOWN/continue race; propagated device error codes over RabbitMQ.
-    - Eliminated shutdown races between dynamic supervisors and PubSub processes and rolled a graceful-shutdown library out across services (33 files).
-    - Moved JSON logging (70 files) to the OTP 26+ logger handler/filter/formatter model with Telemetry and Phoenix/Plug request metadata; extracted a shared monitoring library (99 files).
+    - Fixed shutdown races between dynamic supervisors and PubSub processes with a shared graceful-shutdown library.
+    - Moved JSON logging to the OTP 26+ logger handler/filter/formatter model with Telemetry and Phoenix/Plug request metadata; extracted a shared monitoring library from two services.
     - Root-caused flaky integration tests in the battery-optimization API (an infeasible HiGHS MILP from a big-M constant, plus seed-dependent failures), verified over 10,000 runs.
     - Built battery cell-pack support on a TimescaleDB continuous aggregate; patched CVEs (cowlib, cowboy, plug), moved HTTP clients from Hackney to Finch, and limited Oban Sentry alerts to final attempts.
   ]
@@ -73,12 +73,20 @@
 
 #section("PROJECTS")[
   #entry(
+    "ccm",
+    "2025",
+    url: "https://github.com/Kariiem/ccm",
+    project: true,
+  )[
+    - Header-only build system for C, configured in C and modeled on Zig's: runs a topologically sorted target graph as parallel compiler jobs through a fork/poll event loop, with incremental rebuilds and a self-rebuilding build script.
+  ]
+  #entry(
     "Lang",
     "May 2023",
     url: "https://github.com/Kariiem/Compiler",
     project: true,
   )[
-    - Compiler in C for a statically typed, expression-based language: flex/bison front end, symbol tables, type checking and code generation.
+    - Compiler in C for a statically typed, expression-based language: flex/bison front end, type checking, code generation.
   ]
 ]
 
