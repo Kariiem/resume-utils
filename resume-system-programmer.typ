@@ -45,7 +45,7 @@
   )[
     - Eliminated shutdown races between dynamic supervisors and PubSub processes and rolled a graceful-shutdown library out across services (33 files).
     - Extracted two services' RabbitMQ client into a shared library with explicit producer/consumer behaviours and blocked-connection handling; fixed a DOWN/continue race in consumers and producers.
-    - Root-caused flaky integration tests (infeasible HiGHS MILP from a big-M constant, seed-dependent failures) over 10,000 runs; load-tested the API with Locust (100 users, 0 failures, \~45 ms avg).
+    - Root-caused flaky tests over 10,000 runs: an infeasible HiGHS MILP (big-M constant) and seed-dependent failures.
     - Fixed production state bugs in event-sourced aggregates by redesigning event emission (two-event sequencing) around timeouts; moved JSON logging (70 files) to the OTP 26+ logger handler/filter/formatter model.
   ]
   #entry(

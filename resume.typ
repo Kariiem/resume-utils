@@ -33,8 +33,8 @@
 
 #section("TECHNICAL SKILLS")[
   *Languages:* Elixir, Haskell, C/C++, Python, SQL \
-  *Tools:* OTP, Phoenix, Commanded, Oban, RabbitMQ, PostgreSQL/TimescaleDB, Telemetry, Sentry, Locust, Git, Linux \
-  *Skills:* CQRS/Event Sourcing, message queues, observability, load testing
+  *Tools:* OTP, Phoenix, Commanded, Oban, RabbitMQ, PostgreSQL/TimescaleDB, Telemetry, Sentry, Git, Linux \
+  *Skills:* CQRS/Event Sourcing, message queues, observability
 ]
 
 #section("EXPERIENCE")[
@@ -48,7 +48,7 @@
     - Extracted two services' RabbitMQ client into a shared library (producer/consumer behaviours, blocked-connection handling via Phoenix.PubSub); fixed a DOWN/continue race; propagated device error codes over RabbitMQ.
     - Eliminated shutdown races between dynamic supervisors and PubSub processes and rolled a graceful-shutdown library out across services (33 files).
     - Moved JSON logging (70 files) to the OTP 26+ logger handler/filter/formatter model with Telemetry and Phoenix/Plug request metadata; extracted a shared monitoring library (99 files).
-    - Load-tested the battery-optimization API with Locust (100 users, 0 failures, \~45 ms avg); root-caused flaky tests (infeasible HiGHS MILP from a big-M constant, seed-dependent failures) over 10,000 runs.
+    - Root-caused flaky integration tests in the battery-optimization API (an infeasible HiGHS MILP from a big-M constant, plus seed-dependent failures), verified over 10,000 runs.
     - Built battery cell-pack support on a TimescaleDB continuous aggregate; patched CVEs (cowlib, cowboy, plug), moved HTTP clients from Hackney to Finch, and limited Oban Sentry alerts to final attempts.
   ]
   #entry(

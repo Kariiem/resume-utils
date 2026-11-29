@@ -19,8 +19,9 @@ typst watch resume.typ                        # rebuilds while editing
 ```
 
 Requires [Typst](https://typst.app/) (tested with 0.15.1). It uses bundled fonts,
-with no package downloads. Each résumé must fit on one page (the tests check
-this); individual entries stay together.
+with no package downloads. Each résumé targets one page (the tests allow at most
+two); individual entries stay together. See `CLAUDE.md` for content and layout
+rules.
 
 ## Icons
 
@@ -37,7 +38,7 @@ Requires Python 3 and Poppler (`pdftotext`, `pdfinfo`), plus the setup above:
 python3 -m unittest discover -s tests -v
 ```
 
-Checks run against both résumés and cover rendered content, links, one-page
+Checks run against both résumés and cover rendered content, links, page
 length, entry integrity, clipping, source order, and safe icon reuse—not pixel
 matching.
 
