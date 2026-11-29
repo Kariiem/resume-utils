@@ -55,13 +55,16 @@ the tests. Commit the regenerated PDFs with the source.
   "2+ years of professional experience" (~26 months total as of 2026-11).
 - GSoC 2024: the GHC error-recovery merge request was **never merged** (mentor had no
   time; the mentor's backtracking `catch` trick in Happy's LALR parser made parsing
-  O(n²)). Never claim the recovery work was merged. The résumés currently
-  credit Happy's `catch` mechanism to the project, not to Karim; whether he wrote part
-  of it is still unconfirmed, so ask before changing that. The 3 merged Happy PRs were cleanups (removed non-Array target and
-  non-GHC mode, split `happyDoActions`, 32-bit tables).
+  O(n²)). Never claim the recovery work was merged, and never
+  credit Happy's `catch` mechanism to Karim (confirmed: he did not write it).
+  His own Happy work: rewrote fixed-point/closure computations, and 3 merged PRs removing
+  deprecated flags and dead code (non-Array target, non-GHC mode), splitting
+  `happyDoActions`, 32-bit tables. Whether the closure rewrite was part of the merged PRs
+  is unconfirmed, so don't call it merged.
 - QEMU: 7 upstreamed commits. The project goal (Armv7 binaries on amd64) is phrased as
   "toward", not as finished.
 - JavaScript/TypeScript were removed on purpose (only there for ATS keyword matching).
+- Python stays in Languages (confirmed), even with no Python bullet.
 - Locust load testing was removed on purpose (the user doesn't want to showcase that
   Python work); don't bring it back.
 - Frame the candidate as mid-level, not senior.

@@ -56,7 +56,7 @@
   )[
     - Built fault-tolerant parsing for GHC, so a single syntax error need not abort the whole compilation pipeline.
     - On a parse error the generated parser shifts a catch token, so grammar authors mark explicit resume points; updated GHC's grammar to accept catch where the surrounding context allows recovery.
-    - Merged 3 PRs into Happy: removed the legacy non-Array code-generation target and non-GHC mode (\~560 lines), split happyDoActions into smaller functions, and moved the parsing tables to 32-bit integers.
+    - Rewrote Happy's fixed-point/closure computations; merged 3 PRs removing deprecated flags and dead code (legacy non-Array target, non-GHC mode, \~560 lines), splitting happyDoActions and moving tables to 32-bit integers.
   ]
   #entry(
     "Improving FreeBSD User Emulation of the Armv7 Architecture",

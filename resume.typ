@@ -58,7 +58,7 @@
     url: "https://summerofcode.withgoogle.com/archive/2024/projects/3tNBjwL4",
   )[
     - Built fault-tolerant parsing for GHC on Happy's catch-token error recovery: resume points in GHC's grammar let the parser continue past a syntax error instead of aborting the whole pipeline.
-    - Merged 3 PRs into Happy: removed the legacy non-Array code-generation target and non-GHC mode (\~560 lines), split happyDoActions into smaller functions, and moved the parsing tables to 32-bit integers.
+    - Merged 3 PRs into Happy removing deprecated flags and dead code (the legacy non-Array target and non-GHC mode, \~560 lines), splitting happyDoActions and moving the parsing tables to 32-bit integers.
   ]
   #entry(
     "Improving FreeBSD User Emulation of the Armv7 Architecture",
