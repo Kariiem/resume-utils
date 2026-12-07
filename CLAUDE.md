@@ -44,19 +44,49 @@ structure, layout or test change, update the rules and facts below.
   weak content, never by changing fonts, sizes or spacing.
 - Avoid bullets whose last line holds one or two words; reword to save the line.
 - Summary 2–3 lines; skills at most 3 labeled lines (Languages / Tools / Skills).
-- The summary must say something human about how Karim works with people (hiring-manager
-  advice: companies hire people), shown through concrete behaviour from confirmed
-  facts, not the label "team player" (the user rejected that as robotic). Current angle:
-  learns and ships in conversation with others: design questions taken to mentors and
-  maintainers, shared libraries colleagues rely on, open problems written up for the
-  next contributor. No pronouns, no "I".
+- The summary leads with Karim as a person and teammate and ends with the role (user,
+  2026-12-07; hiring-manager advice: companies hire people). It is in the **first
+  person**: the user found the subject-less trait list ("Enjoys a good laugh...")
+  artificial. Order: (1) teammate and human: "I do my best work on a team: designing
+  services, debugging side by side (jokes included), pairing when it helps, and writing
+  things down for whoever comes next."; (2) ease with seniors and maintainers, shown, not
+  claimed: "I'm happy to ask seniors and open-source maintainers for advice." (say
+  "seniors" or "open-source maintainers", never "mentors"; keep it measured); (3) the role, bridged with
+  "On the technical side, I'm a software engineer with 2+ years of professional
+  experience ..." (no "Backend" in the summary; the systems résumé ends "... in
+  compilers, emulation and concurrent runtimes").
+  Write it the way a person talks: connected sentences, everyday verbs, 3 lines, no
+  stacked trait claims, humour shown (an aside) rather than stated, never the label
+  "team player". Rejected as not human: "keeps the humor and good vibes up", "trades
+  design questions", "Learns and ships in conversation", "Enjoys a good laugh and good
+  company at work", "Never shy about asking..." (too dramatic). Test: would someone say it out loud? Watch line breaks ("2+ /
+  years", "Systems-/focused"); `~` can't be used to glue words (the test compares text).
 - Every EXPERIENCE entry has an `impact:` line (1–2 lines, italic, above the bullets)
   saying what Karim's role added for the users of the project: sonnen = partners /
   customers / colleagues; GSoC = the project's users and its maintainers. Not used in
   PROJECTS or EDUCATION. Keep it distinct from the bullets (no duplicated numbers).
+  Angles the user chose (2026-12-07):
+  - sonnen: lead with Karim's responsibility for **internal tooling** (say "internal
+    tooling", not "shared libraries"); partner and customer outcomes in plain,
+    non-technical words (setting up customer sites, adding batteries in bulk, batteries
+    that stay correctly set up), no "aggregates", "state", "CQRS" in that line.
+  - GHC: the programmer's **edit-compile-test cycle time** and LSP tooling (HLS) that
+    keeps working on half-written code, stated as the aim of a prototype.
+  - QEMU: better **jail emulation and virtualization on FreeBSD**, achieved through
+    **dynamic syscall dispatch** (the user's wording); no hello-world in this line.
 - Experience bullets are outcome-first and light on technical detail: each says what
   changed for the team, project, end user or customer. Outcomes must be inferable from
   confirmed facts; no invented metrics (ask the user for real numbers first).
+- GSoC entries are two bullets each (user, 2026-12-07), and no PR/commit counts ("3 PRs",
+  "7 commits" were removed):
+  - GHC: (1) Karim improved Happy, the parser generator, by removing deprecated work;
+    (2) he adapted GHC's grammar file to Happy's new catch (synchronization) token, with
+    one clause on how it works. No "draft merge request" wording, and no write-up
+    bullet (the entry link is the write-up).
+  - QEMU: (1) the syscall families upstreamed (stat, memory, process); (2) the C
+    hello-world as the end-to-end test, with its good outcome (runs on QEMU master in
+    static and dynamic builds). Never "from the mentor's fork" (the user: it makes him
+    look like a copier); no "worked through review / documented" bullet (adds no value).
 - The systems résumé may keep more technical detail in bullets than the backend one,
   since its readers are compiler/emulator engineers.
 - Keep formatting in `resume-layout.typ` unchanged unless the user asks.
@@ -74,7 +104,13 @@ structure, layout or test change, update the rules and facts below.
 - Location line: `Cairo, Egypt (UTC+2, EU-aligned) · Open to remote roles` (open to any
   time zone, EU preferred).
 - sonnen GmbH (lowercase brand): home battery storage and virtual power plants (VPP).
-  Backend Engineer, Elixir/OTP, CQRS/ES, August 2025 – present.
+  Backend Engineer, Elixir/OTP, CQRS/ES, August 2025 – present. Karim was responsible
+  for internal tooling there (the shared RabbitMQ client, graceful-shutdown and
+  monitoring libraries; confirmed 2026-12-07).
+- About Karim as a colleague (confirmed 2026-12-07): documents what he builds; works with
+  colleagues on service design and debugging sessions, and pair-programs sometimes; has a
+  good sense of humour and a high appreciation for good times and good vibes; is at ease
+  talking with open-source maintainers and seniors.
 - GSoC 2023 (QEMU, bsd-user Armv7) and GSoC 2024 (Haskell.org, GHC parse error
   recovery) were paid; list them under EXPERIENCE as "(paid contract)" and count them in
   "2+ years of professional experience" (~26 months total as of 2026-11).
@@ -86,7 +122,8 @@ structure, layout or test change, update the rules and facts below.
   "Draft: Towards Fault-tolerant GHC compilation pipeline") was **never merged**: it is
   still an open draft (mentor had no time; the mentor's backtracking `catch` trick in
   Happy's LALR parser made parsing O(n²)). Never claim the recovery work was merged;
-  "prototype" and "draft merge request" are accurate. Never credit Happy's `catch`
+  "prototype" is accurate, but the user wants no "draft merge request" wording on the
+  résumés (2026-12-07). Never credit Happy's `catch`
   mechanism to Karim (confirmed: he did not write it; the write-up says it is mostly
   Sebastian Graf's work and his part was refactoring and preparing patches).
   His GHC-side work (per the write-up he authored): `catch_*` non-terminals per syntax category (decl, type, expr),
@@ -95,20 +132,29 @@ structure, layout or test change, update the rules and facts below.
   instead of new constructors, so valid code is not flagged. Known limits (from the
   write-up): the `error` token / layout-rule interaction, no `catch` yet for imports and
   export lists, and parse errors are hidden when later stages report errors; so don't
-  claim it reports every error in one go.
+  claim it reports every error in one go. The write-up's motivating example: a file with
+  three mistakes needs three compiles with stock GHC, and HLS loses all code actions at
+  the first parse error. HLS doesn't support ghc-master yet, so never claim the prototype
+  works inside HLS; the dev-cycle and LSP benefits are the aim.
   His own Happy work: rewrote fixed-point/closure computations, and 3 merged PRs
   (haskell/happy #276 ArrayTarget only, #278 GHC as the only compiler, #280 refactor
   `happyDoActions`; ~566 lines deleted in the first two) removing deprecated flags and
   dead code (non-Array target, non-GHC mode), splitting `happyDoActions`, 32-bit tables.
   PR #283 "Happy catchtok" was closed unmerged. Whether the closure rewrite was part of
-  the merged PRs is unconfirmed, so don't call it merged.
-- QEMU (GSoC 2023, mentor Warner Losh): 7 upstreamed commits. Karim's task was to
-  upstream the syscall implementations from the mentor's bsd-user fork (never say he
-  wrote them from scratch). Merged families: stat, memory and process syscalls. Result
-  on the write-up: QEMU master built statically runs a C hello-world inside an Armv7
-  FreeBSD jail, which was the stated goal, so that outcome may be claimed. The broader
-  aim (Armv7 binaries on amd64) is still phrased as "toward", not as finished. Work in
-  progress / future: socket, then file-related syscalls, then signals and threads.
+  the merged PRs is unconfirmed, so don't call it merged (it was dropped from the
+  systems bullet on 2026-12-07 for space; restore it only separate from "merged").
+- QEMU (GSoC 2023, mentor Warner Losh): 7 upstreamed commits (not shown in bullets).
+  Karim's task was to upstream the syscall implementations from the mentor's bsd-user
+  fork: never say he wrote them from scratch, and don't write "from the mentor's fork"
+  on the résumé either (it reads as copying); "upstreamed the ... syscall families" is
+  the accurate wording. Merged families: stat, memory and process syscalls. The user's
+  framing (2026-12-07): the work improves jail emulation and virtualization on FreeBSD
+  through dynamic syscall dispatch; the write-up's result (QEMU master runs a C
+  hello-world inside an Armv7 FreeBSD jail, static build recommended, dynamic also
+  works) was the **final test, not the target**, so keep it to the test bullet. The
+  broader aim (Armv7 binaries on amd64) is still phrased as "toward", not as finished.
+  Work in progress / future: socket, then file-related syscalls, then signals and
+  threads.
 - JavaScript/TypeScript were removed on purpose (only there for ATS keyword matching).
 - Python stays in Languages (confirmed), even with no Python bullet.
 - 2020 self-study (COVID stay-home): Terence Tao's Analysis I, every exercise solved

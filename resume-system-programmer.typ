@@ -28,7 +28,7 @@
 ]
 
 #section("SUMMARY")[
-  Systems-focused software engineer with 2+ years of professional experience in compilers, emulation and concurrent runtimes. Learns and ships in conversation with maintainers: patches reviewed and merged upstream in QEMU and Happy, design questions taken to GHC's maintainers, open problems written up for the next contributor.
+  I do my best work on a team: designing services, debugging side by side (jokes included), pairing when it helps, and writing things down for whoever comes next. I'm happy to ask seniors and open-source maintainers for advice. On the technical side, I'm a software engineer with 2+ years of professional experience in compilers, emulation and concurrent runtimes.
 ]
 
 #section("EXPERIENCE")[
@@ -36,33 +36,31 @@
     "Backend Engineer (Elixir / OTP, CQRS/ES)",
     "August 2025 - Present",
     organization: [sonnen GmbH — home battery storage and virtual power plants (VPP)],
-    impact: [Adds shared messaging and shutdown libraries for colleagues, and battery state that stays correct for customers.],
+    impact: [Responsible for the team's internal tooling (messaging, safe shutdown); keeps customers' batteries correctly set up.],
   )[
-    - Fixed shutdown races between dynamic supervisors and PubSub processes with a shared graceful-shutdown library.
-    - Extracted two services' RabbitMQ client into a shared library and fixed a DOWN race in its consumers.
+    - Built the team's graceful-shutdown tooling, fixing shutdown races between dynamic supervisors and PubSub processes.
+    - Built a shared RabbitMQ client for two services and fixed a DOWN race in its consumers.
     - Fixed production state bugs in event-sourced aggregates by redesigning event emission around timeouts.
   ]
   #entry(
     "Parse error recovery and incrementality for GHC",
     "June 2024 - Nov 2024",
     organization: [Haskell.org — Google Summer of Code 2024 (paid contract)],
-    impact: [For GHC users and editor tooling: a prototype parser that recovers from a syntax error and passes a partial syntax tree on, instead of stopping at the first mistake.],
+    impact: [Prototyped a fault-tolerant GHC parser: the aim is a shorter edit-compile-test cycle for Haskell programmers (one compile reports more than the first syntax error) and LSP tooling (HLS) that keeps working on half-written code.],
     url: "https://gitlab.haskell.org/Kariim/ghc/-/wikis/GHC-Tolerant-Parser",
   )[
-    - Built error recovery into GHC's grammar: a missing parenthesis, type or expression becomes a marked placeholder (an existing hole-style node) instead of aborting the compile.
-    - Rewrote Happy's fixed-point/closure computations; merged 3 PRs removing deprecated flags and dead code (legacy non-Array target, non-GHC mode, \~560 lines), splitting happyDoActions and moving tables to 32-bit integers.
-    - Took the design to maintainers in a draft merge request and published limits and next steps in a write-up.
+    - Improved Happy, the parser generator: merged changes removing deprecated flags and dead code (legacy non-Array target, non-GHC mode), splitting happyDoActions and moving tables to 32-bit integers.
+    - Adapted GHC's grammar file to Happy's new catch (synchronization) token: on an unexpected token the parser skips to a marked resume point and carries on, turning broken code into a hole-style placeholder, not an abort.
   ]
   #entry(
     "Improving FreeBSD User Emulation of the Armv7 Architecture",
     "June 2023 - Sept 2023",
     organization: [QEMU.org — Google Summer of Code 2023 (paid contract)],
-    impact: [For FreeBSD users who need Armv7 on amd64: a statically built QEMU that runs a C hello-world in an Armv7 jail.],
+    impact: [Improved jail emulation and virtualization on FreeBSD through dynamic syscall dispatch, moving Armv7 FreeBSD binaries toward running on amd64 hosts.],
     url: "https://gitlab.com/Kariiem/qemu/-/raw/master/GSoC23.org",
   )[
-    - Upstreamed 7 commits from the mentor's bsd-user fork into QEMU master: stat, memory and process system calls (execve/fexecve, shm_open2, madvise, rfork).
-    - Emulated guest syscalls: translate guest addresses to host, call the host syscall, copy outputs back.
-    - Worked through review with the mentor and QEMU maintainers; documented results and next steps publicly.
+    - Upstreamed the stat, memory and process system-call families (execve/fexecve, shm_open2, madvise, rfork); each guest call translates addresses to host, runs the host syscall and copies outputs back.
+    - Tested end to end with a C hello-world inside an Armv7 FreeBSD jail: it runs on QEMU master in both static and dynamic builds, a good outcome for the project.
   ]
 ]
 
