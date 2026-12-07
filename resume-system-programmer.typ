@@ -21,20 +21,20 @@
   #contact(
     "linkedin",
     "https://www.linkedin.com/in/karim-taha-6927711b8/",
-    "Karim Taha",
+    "linkedin.com/in/karim-taha-6927711b8",
   )
   #h(6pt)
-  #contact("github", "https://github.com/Kariiem", "Kariiem")
+  #contact("github", "https://github.com/Kariiem", "github.com/Kariiem")
 ]
 
 #section("SUMMARY")[
-  I do my best work on a team: designing services, debugging side by side (jokes included), pairing when it helps, and writing things down for whoever comes next. I'm happy to ask seniors and open-source maintainers for advice. On the technical side, I'm a software engineer with 2+ years of professional experience in compilers, emulation and concurrent runtimes.
+  I do my best work on a team: designing services, debugging side by side (jokes included), pairing when it helps, and writing things down for whoever comes next. I'm happy to ask seniors and open-source maintainers for advice. On the technical side, I'm a software engineer with 2+ years of professional experience across compilers, emulation and concurrent runtimes.
 ]
 
 #section("EXPERIENCE")[
   #entry(
-    "Backend Engineer (Elixir / OTP, CQRS/ES)",
-    "August 2025 - Present",
+    "Backend Engineer (Elixir/OTP, CQRS/ES)",
+    "August 2025 – Present",
     organization: [sonnen GmbH — home battery storage and virtual power plants (VPP)],
     impact: [Responsible for the team's internal tooling (messaging, safe shutdown); keeps customers' batteries correctly set up.],
   )[
@@ -44,7 +44,7 @@
   ]
   #entry(
     "Parse error recovery and incrementality for GHC",
-    "June 2024 - Nov 2024",
+    "June 2024 – November 2024",
     organization: [Haskell.org — Google Summer of Code 2024 (paid contract)],
     impact: [Prototyped a fault-tolerant GHC parser: the aim is a shorter edit-compile-test cycle for Haskell programmers (one compile reports more than the first syntax error) and LSP tooling (HLS) that keeps working on half-written code.],
     url: "https://gitlab.haskell.org/Kariim/ghc/-/wikis/GHC-Tolerant-Parser",
@@ -54,13 +54,13 @@
   ]
   #entry(
     "Improving FreeBSD User Emulation of the Armv7 Architecture",
-    "June 2023 - Sept 2023",
+    "June 2023 – September 2023",
     organization: [QEMU.org — Google Summer of Code 2023 (paid contract)],
-    impact: [Improved jail emulation and virtualization on FreeBSD through dynamic syscall dispatch, moving Armv7 FreeBSD binaries toward running on amd64 hosts.],
+    impact: [Improved user-mode emulation for FreeBSD jails through dynamic syscall dispatch, moving Armv7 FreeBSD binaries toward running on amd64 hosts.],
     url: "https://gitlab.com/Kariiem/qemu/-/raw/master/GSoC23.org",
   )[
     - Upstreamed the stat, memory and process system-call families (execve/fexecve, shm_open2, madvise, rfork); each guest call translates addresses to host, runs the host syscall and copies outputs back.
-    - Tested end to end with a C hello-world inside an Armv7 FreeBSD jail: it runs on QEMU master in both static and dynamic builds, a good outcome for the project.
+    - Tested end to end with a C hello-world in an Armv7 FreeBSD jail, on both static and dynamic QEMU builds.
   ]
 ]
 
@@ -84,7 +84,7 @@
   ]
   #entry(
     "VHDL Pipelined-Processor",
-    "Jan 2022",
+    "January 2022",
     url: "https://github.com/EssamWisam/Pipelined-AMD-Ryzen-9",
     project: true,
   )[
@@ -94,8 +94,8 @@
 
 #section("TECHNICAL SKILLS")[
   *Languages:* C, C++, Haskell, Elixir, Python, VHDL, SQL \
-  *Tools:* QEMU, FreeBSD, Linux, flex/bison, Happy, ModelSim, Git \
-  *Skills:* compilers and parsing, user-mode emulation and syscalls, concurrency, processor design
+  *Tools:* gdb, Valgrind, perf, QEMU, FreeBSD, Linux, Meson, flex/bison, Happy, ModelSim, Git \
+  *Skills:* compilers, parsing, user-mode emulation, syscalls, POSIX, concurrency, debugging, profiling, processor design
 ]
 
 #section("EDUCATION")[

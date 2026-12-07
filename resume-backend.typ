@@ -21,32 +21,31 @@
   #contact(
     "linkedin",
     "https://www.linkedin.com/in/karim-taha-6927711b8/",
-    "Karim Taha",
+    "linkedin.com/in/karim-taha-6927711b8",
   )
   #h(6pt)
-  #contact("github", "https://github.com/Kariiem", "Kariiem")
+  #contact("github", "https://github.com/Kariiem", "github.com/Kariiem")
 ]
 
 #section("SUMMARY")[
-  I do my best work on a team: designing services, debugging side by side (jokes included), pairing when it helps, and writing things down for whoever comes next. I'm happy to ask seniors and open-source maintainers for advice. On the technical side, I'm a software engineer with 2+ years of professional experience building event-driven systems in Elixir/OTP.
+  I do my best work on a team: designing services, debugging side by side (jokes included), pairing when it helps, and writing things down for whoever comes next. I'm happy to ask seniors and open-source maintainers for advice. On the technical side, I'm a software engineer with 2+ years of professional experience, now building event-driven systems in Elixir/OTP.
 ]
 
 #section("EXPERIENCE")[
   #entry(
-    "Backend Engineer (Elixir / OTP, CQRS/ES)",
-    "August 2025 - Present",
+    "Backend Engineer (Elixir/OTP, CQRS/ES)",
+    "August 2025 – Present",
     organization: [sonnen GmbH — home battery storage and virtual power plants (VPP)],
     impact: [Responsible for internal tooling the team's services rely on (messaging, safe shutdown, monitoring). For partners: setting up customer sites and adding batteries in bulk. For customers: batteries that stay correctly set up.],
   )[
     - Built partner-facing site configuration (including high-tariff windows) and bulk battery onboarding from uploaded files; one bad row does not block the rest.
-    - Added battery cell-pack support on a TimescaleDB continuous aggregate.
     - Fixed production bugs in site and battery state (timeouts overwriting state, two active sites for one battery).
     - Built internal tooling used by several services: RabbitMQ messaging, graceful shutdown and monitoring.
-    - Cut production noise and risk: patched CVEs (cowlib, cowboy, plug), limited Oban Sentry alerts to final attempts, and root-caused flaky integration tests, verified over 10,000 runs.
+    - Improved observability: structured JSON logging with Telemetry and request metadata, a shared monitoring library, and Sentry alerts limited to final job attempts so they flag real failures.
   ]
   #entry(
     "Parse error recovery and incrementality for GHC",
-    "June 2024 - Nov 2024",
+    "June 2024 – November 2024",
     organization: [Haskell.org — Google Summer of Code 2024 (paid contract)],
     impact: [Prototyped a fault-tolerant GHC parser: the aim is a shorter edit-compile-test cycle for Haskell programmers (one compile reports more than the first syntax error) and LSP tooling (HLS) that keeps working on half-written code.],
     url: "https://gitlab.haskell.org/Kariim/ghc/-/wikis/GHC-Tolerant-Parser",
@@ -56,13 +55,13 @@
   ]
   #entry(
     "Improving FreeBSD User Emulation of the Armv7 Architecture",
-    "June 2023 - Sept 2023",
+    "June 2023 – September 2023",
     organization: [QEMU.org — Google Summer of Code 2023 (paid contract)],
-    impact: [Improved jail emulation and virtualization on FreeBSD through dynamic syscall dispatch, moving Armv7 FreeBSD binaries toward running on amd64 hosts.],
+    impact: [Improved user-mode emulation for FreeBSD jails through dynamic syscall dispatch, moving Armv7 FreeBSD binaries toward running on amd64 hosts.],
     url: "https://gitlab.com/Kariiem/qemu/-/raw/master/GSoC23.org",
   )[
     - Upstreamed the stat, memory and process system-call families (execve/fexecve, shm_open2, madvise, rfork and more) into QEMU's FreeBSD user-mode emulator.
-    - Tested end to end with a C hello-world inside an Armv7 FreeBSD jail: it runs on QEMU master in both static and dynamic builds, a good outcome for the project.
+    - Tested end to end with a C hello-world in an Armv7 FreeBSD jail, on both static and dynamic QEMU builds.
   ]
 ]
 

@@ -43,6 +43,10 @@ structure, layout or test change, update the rules and facts below.
 - Target one page each (tests allow at most 2, but one is the goal). Fit by cutting
   weak content, never by changing fonts, sizes or spacing.
 - Avoid bullets whose last line holds one or two words; reword to save the line.
+- Typography (user, 2026-12-07): dates use full month names and a spaced en dash
+  (`June 2024 – November 2024`, `January 2022`); write `Elixir/OTP` without spaces; the
+  contact line shows real URLs as its labels (`linkedin.com/in/karim-taha-6927711b8`,
+  `github.com/Kariiem`) so printed copies and parsers see them.
 - Summary 2–3 lines; skills at most 3 labeled lines (Languages / Tools / Skills).
 - The summary leads with Karim as a person and teammate and ends with the role (user,
   2026-12-07; hiring-manager advice: companies hire people). It is in the **first
@@ -53,8 +57,12 @@ structure, layout or test change, update the rules and facts below.
   claimed: "I'm happy to ask seniors and open-source maintainers for advice." (say
   "seniors" or "open-source maintainers", never "mentors"; keep it measured); (3) the role, bridged with
   "On the technical side, I'm a software engineer with 2+ years of professional
-  experience ..." (no "Backend" in the summary; the systems résumé ends "... in
-  compilers, emulation and concurrent runtimes").
+  experience ..." (no "Backend" in the summary). Backend closes "..., now building
+  event-driven systems in Elixir/OTP"; systems closes "... across compilers, emulation
+  and concurrent runtimes". Never claim 2+ years *of* Elixir/OTP (sonnen is ~16 months
+  as of 2026-12; the paid GSoC contracts were C and Haskell) and never 2+ years "in" each
+  systems topic: "most recently/now" and "across" keep it true (fix 1 of the 2026-12-07
+  review).
   Write it the way a person talks: connected sentences, everyday verbs, 3 lines, no
   stacked trait claims, humour shown (an aside) rather than stated, never the label
   "team player". Rejected as not human: "keeps the humor and good vibes up", "trades
@@ -72,8 +80,10 @@ structure, layout or test change, update the rules and facts below.
     that stay correctly set up), no "aggregates", "state", "CQRS" in that line.
   - GHC: the programmer's **edit-compile-test cycle time** and LSP tooling (HLS) that
     keeps working on half-written code, stated as the aim of a prototype.
-  - QEMU: better **jail emulation and virtualization on FreeBSD**, achieved through
-    **dynamic syscall dispatch** (the user's wording); no hello-world in this line.
+  - QEMU: better **user-mode emulation for FreeBSD jails**, achieved through **dynamic
+    syscall dispatch** (the user's wording); no hello-world in this line. Don't say
+    "virtualization": bsd-user is user-mode emulation and systems readers would
+    challenge it (the user accepted dropping it, 2026-12-07).
 - Experience bullets are outcome-first and light on technical detail: each says what
   changed for the team, project, end user or customer. Outcomes must be inferable from
   confirmed facts; no invented metrics (ask the user for real numbers first).
@@ -84,9 +94,15 @@ structure, layout or test change, update the rules and facts below.
     one clause on how it works. No "draft merge request" wording, and no write-up
     bullet (the entry link is the write-up).
   - QEMU: (1) the syscall families upstreamed (stat, memory, process); (2) the C
-    hello-world as the end-to-end test, with its good outcome (runs on QEMU master in
-    static and dynamic builds). Never "from the mentor's fork" (the user: it makes him
-    look like a copier); no "worked through review / documented" bullet (adds no value).
+    hello-world as the end-to-end test (static and dynamic QEMU builds), without "a good
+    outcome" filler (cut 2026-12-07). Never "from the mentor's fork" (the user: it makes
+    him look like a copier); no "worked through review / documented" bullet (adds no
+    value).
+- Backend sonnen bullets (user, 2026-12-07): partner features and bulk onboarding;
+  production bug fixes; internal tooling; observability (structured JSON logging with
+  Telemetry and request metadata, a shared monitoring library, Sentry alerts limited to
+  final job attempts). Removed on purpose: the battery cell-pack bullet and the bullet
+  with CVE patches, Sentry alert limiting and the flaky-test root cause (10,000 runs).
 - The systems résumé may keep more technical detail in bullets than the backend one,
   since its readers are compiler/emulator engineers.
 - Keep formatting in `resume-layout.typ` unchanged unless the user asks.
@@ -118,6 +134,8 @@ structure, layout or test change, update the rules and facts below.
   pages): GHC = the write-up `https://gitlab.haskell.org/Kariim/ghc/-/wikis/GHC-Tolerant-Parser`;
   QEMU = `https://gitlab.com/Kariiem/qemu/-/raw/master/GSoC23.org`. Both describe the
   work, results, limits and next steps; reread them before changing those entries.
+  The QEMU `/-/raw/` URL shows unrendered org markup; `/-/blob/master/GSoC23.org`
+  renders it with clickable patchwork links (verified), not switched yet.
 - GSoC 2024: the GHC error-recovery merge request (gitlab.haskell.org ghc/ghc !13145,
   "Draft: Towards Fault-tolerant GHC compilation pipeline") was **never merged**: it is
   still an open draft (mentor had no time; the mentor's backtracking `catch` trick in
@@ -143,18 +161,25 @@ structure, layout or test change, update the rules and facts below.
   PR #283 "Happy catchtok" was closed unmerged. Whether the closure rewrite was part of
   the merged PRs is unconfirmed, so don't call it merged (it was dropped from the
   systems bullet on 2026-12-07 for space; restore it only separate from "merged").
-- QEMU (GSoC 2023, mentor Warner Losh): 7 upstreamed commits (not shown in bullets).
-  Karim's task was to upstream the syscall implementations from the mentor's bsd-user
-  fork: never say he wrote them from scratch, and don't write "from the mentor's fork"
-  on the résumé either (it reads as copying); "upstreamed the ... syscall families" is
-  the accurate wording. Merged families: stat, memory and process syscalls. The user's
-  framing (2026-12-07): the work improves jail emulation and virtualization on FreeBSD
-  through dynamic syscall dispatch; the write-up's result (QEMU master runs a C
-  hello-world inside an Armv7 FreeBSD jail, static build recommended, dynamic also
-  works) was the **final test, not the target**, so keep it to the test bullet. The
-  broader aim (Armv7 binaries on amd64) is still phrased as "toward", not as finished.
-  Work in progress / future: socket, then file-related syscalls, then signals and
-  threads.
+- QEMU (GSoC 2023, mentor Warner Losh). Verified on qemu/qemu (2026-12-07): 7 commits
+  authored by Karim (execve/fexecve, shm_open2, madvise, get_filename_from_fd, rfork with
+  TARGET_RFSPAWN and the RLIM_INFINITY fix, build wiring for os-stat.c and bsd-mem.c) and
+  84 commits in total carrying his Signed-off-by (mostly authored by Stacey Son, Warner
+  Losh, Michal Meloun and Kyle Evans; many with Message-Ids from his address and
+  Reviewed-by tags from QEMU maintainers such as Richard Henderson); the mentor's pull
+  requests say "submitted by my GSoC student Karim Taha". So "upstreamed the stat,
+  memory and process syscall families" is true, but never say he wrote them from
+  scratch, and don't write "from the mentor's fork" (reads as copying). Not applied
+  yet, the user decides (it adds numbers): "Submitted 84 bsd-user commits (stat, memory
+  and process syscalls) to qemu-devel and carried them through maintainer review to
+  merge; authored 7". Counts are not on the résumés now. Merged families: stat, memory
+  and process syscalls. The user's framing (2026-12-07): the work improves jail
+  emulation on FreeBSD through dynamic syscall dispatch; the write-up's result (QEMU
+  master runs a C hello-world inside an Armv7 FreeBSD jail, static build recommended,
+  dynamic also works) was the **final test, not the target**, so keep it to the test
+  bullet. The broader aim (Armv7 binaries on amd64) is still phrased as "toward", not
+  as finished. Work in progress / future: socket, then file-related syscalls, then
+  signals and threads.
 - JavaScript/TypeScript were removed on purpose (only there for ATS keyword matching).
 - Python stays in Languages (confirmed), even with no Python bullet.
 - 2020 self-study (COVID stay-home): Terence Tao's Analysis I, every exercise solved
@@ -166,7 +191,8 @@ structure, layout or test change, update the rules and facts below.
   Python work); don't bring it back.
 - Frame the candidate as mid-level, not senior.
 - The flaky-test / HiGHS MILP / big-M work is not wanted on the systems résumé (the user
-  dislikes it); don't add it back there.
+  dislikes it), and the user also dropped it from the backend résumé on 2026-12-07;
+  don't add it back to either unless asked.
 - No file counts ("(33 files)" etc.) in bullets: the user finds them amateurish.
 - ccm (github.com/Kariiem/ccm, public, 2025): header-only C build system modeled on
   Zig's build system. In PROJECTS on both résumés (backend: 1 bullet; systems: 2).
@@ -179,6 +205,10 @@ structure, layout or test change, update the rules and facts below.
 - Confirmed for the backend résumé's skills (ATS keywords): Docker, Kubernetes, CI/CD,
   REST, microservices, Redis, Kafka, unit/integration testing. Not cloud providers:
   never list AWS/GCP/Azure.
+- Confirmed for the systems résumé's tools and skills (user, 2026-12-07): gdb, Valgrind,
+  perf, POSIX, debugging and profiling. Meson was added by Claude because Karim's QEMU
+  commits edit `meson.build`; ask before adding others (strace, Make, CMake, objdump,
+  Rust ...).
 - Add no new facts or numbers without the user confirming them.
 
 ## Review persona
