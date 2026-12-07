@@ -55,6 +55,9 @@ def source_expectations(source_name):
                 organization = re.search(r"organization:\s*\[([^\]]+)\]", header)
                 if organization:
                     fragments.append(organization[1])
+                impact = re.search(r"impact:\s*\[([^\]]+)\]", header)
+                if impact:
+                    fragments.append(impact[1])
                 bullets = re.findall(r"^\s*- (.+)$", content, re.M)
                 if not bullets:
                     raise ValueError(f"No bullets found in {fragments[0]}")

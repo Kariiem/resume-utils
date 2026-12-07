@@ -28,13 +28,7 @@
 ]
 
 #section("SUMMARY")[
-  Backend engineer with 2+ years of professional experience building distributed, event-driven systems: event sourcing/CQRS, message queues, background jobs, fault-tolerant concurrency and observability on PostgreSQL, in production with Elixir/OTP. Two paid Google Summer of Code contracts in compilers (GHC) and emulation (QEMU).
-]
-
-#section("TECHNICAL SKILLS")[
-  *Languages & frameworks:* Elixir/OTP, Phoenix, Commanded, Oban, SQL, Python, Haskell, C/C++ \
-  *Infrastructure:* PostgreSQL, TimescaleDB, Redis, RabbitMQ, Kafka, Docker, Kubernetes, CI/CD, Sentry, Git, Linux \
-  *Skills:* distributed systems, microservices, event-driven architecture, CQRS/ES, REST APIs, unit/integration testing
+  Backend engineer with 2+ years of professional experience building event-driven systems in Elixir/OTP for home-battery platforms. Learns and ships in conversation with other engineers: brings design questions to mentors and maintainers, builds shared libraries colleagues rely on, and writes up open problems so others can continue the work.
 ]
 
 #section("EXPERIENCE")[
@@ -42,32 +36,34 @@
     "Backend Engineer (Elixir / OTP, CQRS/ES)",
     "August 2025 - Present",
     organization: [sonnen GmbH — home battery storage and virtual power plants (VPP)],
+    impact: [Adds, for partners, site configuration and bulk battery onboarding; for customers, battery and site state that stays correct; for colleagues, shared libraries so no service re-solves messaging, shutdown or logging.],
   )[
-    - Designed CQRS/ES workflows in Commanded (commands, events, projectors, process managers) for partner-facing site configuration (high-tariff windows) and partial-success battery onboarding from TSV uploads.
-    - Fixed production state bugs in event-sourced aggregates: two-event sequencing so Oban-driven timeouts no longer replace state, charger-commissioning timeouts, and a bug leaving two active sites for one battery.
-    - Extracted two microservices' RabbitMQ client into a shared library (producer/consumer behaviours, blocked-connection handling via Phoenix.PubSub); fixed a DOWN/continue race; propagated device error codes back.
-    - Fixed shutdown races between dynamic supervisors and PubSub processes with a shared graceful-shutdown library.
-    - Moved JSON logging to the OTP 26+ logger handler/filter/formatter model with Telemetry and Phoenix/Plug request metadata; extracted a shared monitoring library from two services.
-    - Root-caused flaky integration tests in the battery-optimization API (an infeasible HiGHS MILP from a big-M constant, plus seed-dependent failures), verified over 10,000 runs.
-    - Built battery cell-pack support on a TimescaleDB continuous aggregate; patched CVEs (cowlib, cowboy, plug), moved HTTP clients from Hackney to Finch, and limited Oban Sentry alerts to final attempts.
+    - Built partner-facing site configuration (high-tariff windows) and TSV battery onboarding on CQRS/ES (Commanded); one bad row does not block the rest of an upload.
+    - Added battery cell-pack support on a TimescaleDB continuous aggregate.
+    - Fixed production bugs in event-sourced aggregates (timeouts replacing state, two active sites for one battery).
+    - Extracted RabbitMQ messaging, graceful shutdown and monitoring into libraries shared by several services.
+    - Cut production noise and risk: patched CVEs (cowlib, cowboy, plug), limited Oban Sentry alerts to final attempts, and root-caused flaky integration tests, verified over 10,000 runs.
   ]
   #entry(
     "Parse error recovery and incrementality for GHC",
     "June 2024 - Nov 2024",
     organization: [Haskell.org — Google Summer of Code 2024 (paid contract)],
-    url: "https://summerofcode.withgoogle.com/archive/2024/projects/3tNBjwL4",
+    impact: [For GHC users and editor tooling: a prototype parser that recovers from a syntax error and passes a partial syntax tree on, instead of stopping at the first mistake.],
+    url: "https://gitlab.haskell.org/Kariim/ghc/-/wikis/GHC-Tolerant-Parser",
   )[
-    - Built fault-tolerant parsing for GHC on Happy's catch-token error recovery: resume points in GHC's grammar let the parser continue past a syntax error instead of aborting the whole pipeline.
-    - Merged 3 PRs into Happy removing deprecated flags and dead code (the legacy non-Array target and non-GHC mode, \~560 lines), splitting happyDoActions and moving the parsing tables to 32-bit integers.
+    - Built error recovery into GHC's grammar (a missing parenthesis, type or expression becomes a marked placeholder) and took the design to GHC's maintainers in a draft merge request.
+    - Published results, known limits and next steps in a public write-up so others can continue the work.
+    - Merged 3 PRs into Happy (GHC's parser generator), removing about 560 lines of deprecated flags and dead code.
   ]
   #entry(
     "Improving FreeBSD User Emulation of the Armv7 Architecture",
     "June 2023 - Sept 2023",
     organization: [QEMU.org — Google Summer of Code 2023 (paid contract)],
-    url: "https://summerofcode.withgoogle.com/programs/2023/projects/nPd0n4mh",
+    impact: [For FreeBSD users who need Armv7 on amd64: a statically built QEMU that runs a C hello-world in an Armv7 jail.],
+    url: "https://gitlab.com/Kariiem/qemu/-/raw/master/GSoC23.org",
   )[
-    - Extended QEMU's FreeBSD user-mode emulator (bsd-user) toward running Armv7 FreeBSD binaries on amd64 hosts.
-    - Upstreamed 7 commits: execve/fexecve, shm_open2, madvise, get_filename_from_fd, rfork vfork semantics (TARGET_RFSPAWN) with an RLIM_INFINITY fix, and build wiring for os-stat.c and bsd-mem.c.
+    - Upstreamed 7 commits from the mentor's bsd-user fork into QEMU master: stat, memory and process system calls (execve/fexecve, shm_open2, madvise, rfork).
+    - Worked through review with the mentor and QEMU maintainers; documented results and next steps publicly.
   ]
 ]
 
@@ -88,6 +84,12 @@
   )[
     - Compiler in C for a statically typed, expression-based language: flex/bison front end, type checking, code generation.
   ]
+]
+
+#section("TECHNICAL SKILLS")[
+  *Languages & frameworks:* Elixir/OTP, Phoenix, Commanded, Oban, SQL, Python, Haskell, C/C++ \
+  *Infrastructure:* PostgreSQL, TimescaleDB, Redis, RabbitMQ, Kafka, Docker, Kubernetes, CI/CD, Sentry, Git, Linux \
+  *Skills:* distributed systems, microservices, event-driven architecture, CQRS/ES, REST APIs, unit/integration testing
 ]
 
 #section("EDUCATION")[

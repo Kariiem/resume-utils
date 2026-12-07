@@ -10,11 +10,14 @@ both content and layout; the PDFs are committed build outputs.
 - `resume-system-programmer.typ`: systems programming résumé (C, compilers, QEMU).
 - `resume-layout.typ`: shared page setup (`resume` show function) and the `section`,
   `entry`, `contact` helpers. Layout changes go here so both résumés stay identical.
+  `entry` takes an optional `impact: [...]` (italic line under the organization, above the
+  bullets; added 2026-12 at the user's request).
   Header and education stay inline in each résumé because the test reader parses them.
 - `resume-icon-in-use.typ` + `setup-icons.sh` + `icons.sha256`: the five Font Awesome
   SVGs, downloaded and SHA-256 verified into git-ignored `fontawesome/`.
 - `tests/test_typst.py`: compiles each résumé and checks rendered content, links, page
-  count, entry integrity, clipping and section order against the `.typ` source.
+  count, entry integrity, clipping and section order against the `.typ` source (the
+  `impact:` line is checked like `organization:`).
 - `other/` (git-ignored): private family CVs; never commit or publish.
 - Branch `tex-implementation`: the old Org/Emacs/Docker/XeLaTeX workflow (removed from
   `main` in 9a43b89). Not needed on `main`.
@@ -30,20 +33,40 @@ Typst 0.15.1, bundled New Computer Modern font, no packages. After any content c
 recompile both PDFs, render them (`pdftoppm -png -r 80`) and look at the pages, then run
 the tests. Commit the regenerated PDFs with the source.
 
+**Keep this file up to date** (the user asked): in the same change as any content,
+structure, layout or test change, update the rules and facts below.
+
 ## Structure and layout rules
 - Section order (Yale College technical résumé template, adapted for 2+ years of work):
-  SUMMARY → TECHNICAL SKILLS → EXPERIENCE → PROJECTS → EDUCATION (last, one entry).
+  SUMMARY → EXPERIENCE → PROJECTS → TECHNICAL SKILLS → EDUCATION (last, one entry).
+  Skills moved below projects on a hiring manager's advice (2026-12).
 - Target one page each (tests allow at most 2, but one is the goal). Fit by cutting
   weak content, never by changing fonts, sizes or spacing.
 - Avoid bullets whose last line holds one or two words; reword to save the line.
 - Summary 2–3 lines; skills at most 3 labeled lines (Languages / Tools / Skills).
+- The summary must say something human about how Karim works with people (hiring-manager
+  advice: companies hire people), shown through concrete behaviour from confirmed
+  facts, not the label "team player" (the user rejected that as robotic). Current angle:
+  learns and ships in conversation with others: design questions taken to mentors and
+  maintainers, shared libraries colleagues rely on, open problems written up for the
+  next contributor. No pronouns, no "I".
+- Every EXPERIENCE entry has an `impact:` line (1–2 lines, italic, above the bullets)
+  saying what Karim's role added for the users of the project: sonnen = partners /
+  customers / colleagues; GSoC = the project's users and its maintainers. Not used in
+  PROJECTS or EDUCATION. Keep it distinct from the bullets (no duplicated numbers).
+- Experience bullets are outcome-first and light on technical detail: each says what
+  changed for the team, project, end user or customer. Outcomes must be inferable from
+  confirmed facts; no invented metrics (ask the user for real numbers first).
+- The systems résumé may keep more technical detail in bullets than the backend one,
+  since its readers are compiler/emulator engineers.
 - Keep formatting in `resume-layout.typ` unchanged unless the user asks.
 
 ## Typst / test gotchas
 - `~` is a non-breaking space in Typst: write `\~` for a literal tilde (`\~45 ms`).
 - Backtick `code` renders without backticks; prefer plain text in bullets.
 - The test reader is regex-based (`source_expectations`): keep `#section("TITLE")[`,
-  `#entry(` with quoted title/date, `organization: [...]`, `- ` bullets, `*Label:* value \`
+  `#entry(` with quoted title/date, `organization: [...]`, `impact: [...]` (no `]`, no
+  double quotes and no `)[` inside either), one-line `- ` bullets, `*Label:* value \`
   skill rows, and a plain-paragraph SUMMARY. `normalize()` drops hyphens/dashes, joins
   `/ ` line breaks and maps `\~`; extend it rather than weakening assertions.
 
@@ -55,16 +78,37 @@ the tests. Commit the regenerated PDFs with the source.
 - GSoC 2023 (QEMU, bsd-user Armv7) and GSoC 2024 (Haskell.org, GHC parse error
   recovery) were paid; list them under EXPERIENCE as "(paid contract)" and count them in
   "2+ years of professional experience" (~26 months total as of 2026-11).
-- GSoC 2024: the GHC error-recovery merge request was **never merged** (mentor had no
-  time; the mentor's backtracking `catch` trick in Happy's LALR parser made parsing
-  O(n²)). Never claim the recovery work was merged, and never
-  credit Happy's `catch` mechanism to Karim (confirmed: he did not write it).
-  His own Happy work: rewrote fixed-point/closure computations, and 3 merged PRs removing
-  deprecated flags and dead code (non-Array target, non-GHC mode), splitting
-  `happyDoActions`, 32-bit tables. Whether the closure rewrite was part of the merged PRs
-  is unconfirmed, so don't call it merged.
-- QEMU: 7 upstreamed commits. The project goal (Armv7 binaries on amd64) is phrased as
-  "toward", not as finished.
+- Entry links (the user's "better links", 2026-12-07, replacing the summerofcode archive
+  pages): GHC = the write-up `https://gitlab.haskell.org/Kariim/ghc/-/wikis/GHC-Tolerant-Parser`;
+  QEMU = `https://gitlab.com/Kariiem/qemu/-/raw/master/GSoC23.org`. Both describe the
+  work, results, limits and next steps; reread them before changing those entries.
+- GSoC 2024: the GHC error-recovery merge request (gitlab.haskell.org ghc/ghc !13145,
+  "Draft: Towards Fault-tolerant GHC compilation pipeline") was **never merged**: it is
+  still an open draft (mentor had no time; the mentor's backtracking `catch` trick in
+  Happy's LALR parser made parsing O(n²)). Never claim the recovery work was merged;
+  "prototype" and "draft merge request" are accurate. Never credit Happy's `catch`
+  mechanism to Karim (confirmed: he did not write it; the write-up says it is mostly
+  Sebastian Graf's work and his part was refactoring and preparing patches).
+  His GHC-side work (per the write-up he authored): `catch_*` non-terminals per syntax category (decl, type, expr),
+  where to put `catch` in the grammar (reduce/reduce conflict heuristic, `%shift`), and
+  an error representation that reuses existing hole-style nodes (e.g. `HsUnboundVar`)
+  instead of new constructors, so valid code is not flagged. Known limits (from the
+  write-up): the `error` token / layout-rule interaction, no `catch` yet for imports and
+  export lists, and parse errors are hidden when later stages report errors; so don't
+  claim it reports every error in one go.
+  His own Happy work: rewrote fixed-point/closure computations, and 3 merged PRs
+  (haskell/happy #276 ArrayTarget only, #278 GHC as the only compiler, #280 refactor
+  `happyDoActions`; ~566 lines deleted in the first two) removing deprecated flags and
+  dead code (non-Array target, non-GHC mode), splitting `happyDoActions`, 32-bit tables.
+  PR #283 "Happy catchtok" was closed unmerged. Whether the closure rewrite was part of
+  the merged PRs is unconfirmed, so don't call it merged.
+- QEMU (GSoC 2023, mentor Warner Losh): 7 upstreamed commits. Karim's task was to
+  upstream the syscall implementations from the mentor's bsd-user fork (never say he
+  wrote them from scratch). Merged families: stat, memory and process syscalls. Result
+  on the write-up: QEMU master built statically runs a C hello-world inside an Armv7
+  FreeBSD jail, which was the stated goal, so that outcome may be claimed. The broader
+  aim (Armv7 binaries on amd64) is still phrased as "toward", not as finished. Work in
+  progress / future: socket, then file-related syscalls, then signals and threads.
 - JavaScript/TypeScript were removed on purpose (only there for ATS keyword matching).
 - Python stays in Languages (confirmed), even with no Python bullet.
 - 2020 self-study (COVID stay-home): Terence Tao's Analysis I, every exercise solved

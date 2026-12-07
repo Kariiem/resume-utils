@@ -28,13 +28,7 @@
 ]
 
 #section("SUMMARY")[
-  Systems-focused software engineer with 2+ years of professional experience in compilers, emulation and concurrent runtimes. Two paid Google Summer of Code contracts: 7 commits upstreamed to QEMU's FreeBSD user-mode emulator, fault-tolerant parsing for GHC, and 3 merged Happy PRs. Now on production Elixir/OTP services at sonnen.
-]
-
-#section("TECHNICAL SKILLS")[
-  *Languages:* C, C++, Haskell, Elixir, Python, VHDL, SQL \
-  *Tools:* QEMU, FreeBSD, Linux, flex/bison, Happy, ModelSim, Git \
-  *Skills:* compilers and parsing, user-mode emulation and syscalls, concurrency, processor design
+  Systems-focused software engineer with 2+ years of professional experience in compilers, emulation and concurrent runtimes. Learns and ships in conversation with maintainers: patches reviewed and merged upstream in QEMU and Happy, design questions taken to GHC's maintainers, open problems written up for the next contributor.
 ]
 
 #section("EXPERIENCE")[
@@ -42,29 +36,33 @@
     "Backend Engineer (Elixir / OTP, CQRS/ES)",
     "August 2025 - Present",
     organization: [sonnen GmbH — home battery storage and virtual power plants (VPP)],
+    impact: [Adds shared messaging and shutdown libraries for colleagues, and battery state that stays correct for customers.],
   )[
     - Fixed shutdown races between dynamic supervisors and PubSub processes with a shared graceful-shutdown library.
-    - Extracted two services' RabbitMQ client into a shared library with explicit producer/consumer behaviours and blocked-connection handling; fixed a DOWN/continue race in consumers and producers.
-    - Fixed production state bugs in event-sourced aggregates by redesigning event emission (two-event sequencing) around timeouts; moved JSON logging to the OTP 26+ logger handler/filter/formatter model.
+    - Extracted two services' RabbitMQ client into a shared library and fixed a DOWN race in its consumers.
+    - Fixed production state bugs in event-sourced aggregates by redesigning event emission around timeouts.
   ]
   #entry(
     "Parse error recovery and incrementality for GHC",
     "June 2024 - Nov 2024",
     organization: [Haskell.org — Google Summer of Code 2024 (paid contract)],
-    url: "https://summerofcode.withgoogle.com/archive/2024/projects/3tNBjwL4",
+    impact: [For GHC users and editor tooling: a prototype parser that recovers from a syntax error and passes a partial syntax tree on, instead of stopping at the first mistake.],
+    url: "https://gitlab.haskell.org/Kariim/ghc/-/wikis/GHC-Tolerant-Parser",
   )[
-    - Built fault-tolerant parsing for GHC: resume points in GHC's grammar accept Happy's catch token, so a single syntax error need not abort the whole compilation pipeline.
+    - Built error recovery into GHC's grammar: a missing parenthesis, type or expression becomes a marked placeholder (an existing hole-style node) instead of aborting the compile.
     - Rewrote Happy's fixed-point/closure computations; merged 3 PRs removing deprecated flags and dead code (legacy non-Array target, non-GHC mode, \~560 lines), splitting happyDoActions and moving tables to 32-bit integers.
+    - Took the design to maintainers in a draft merge request and published limits and next steps in a write-up.
   ]
   #entry(
     "Improving FreeBSD User Emulation of the Armv7 Architecture",
     "June 2023 - Sept 2023",
     organization: [QEMU.org — Google Summer of Code 2023 (paid contract)],
-    url: "https://summerofcode.withgoogle.com/programs/2023/projects/nPd0n4mh",
+    impact: [For FreeBSD users who need Armv7 on amd64: a statically built QEMU that runs a C hello-world in an Armv7 jail.],
+    url: "https://gitlab.com/Kariiem/qemu/-/raw/master/GSoC23.org",
   )[
-    - Extended QEMU's FreeBSD user-mode emulator (bsd-user) toward running Armv7 FreeBSD binaries on amd64 hosts.
+    - Upstreamed 7 commits from the mentor's bsd-user fork into QEMU master: stat, memory and process system calls (execve/fexecve, shm_open2, madvise, rfork).
     - Emulated guest syscalls: translate guest addresses to host, call the host syscall, copy outputs back.
-    - Upstreamed 7 commits: execve/fexecve, shm_open2, madvise, get_filename_from_fd, rfork vfork semantics (TARGET_RFSPAWN) with an RLIM_INFINITY fix, and build wiring for os-stat.c and bsd-mem.c.
+    - Worked through review with the mentor and QEMU maintainers; documented results and next steps publicly.
   ]
 ]
 
@@ -94,6 +92,12 @@
   )[
     - 5-stage pipelined Harvard processor in VHDL (ModelSim) with a RISC-like ISA and 8 general registers.
   ]
+]
+
+#section("TECHNICAL SKILLS")[
+  *Languages:* C, C++, Haskell, Elixir, Python, VHDL, SQL \
+  *Tools:* QEMU, FreeBSD, Linux, flex/bison, Happy, ModelSim, Git \
+  *Skills:* compilers and parsing, user-mode emulation and syscalls, concurrency, processor design
 ]
 
 #section("EDUCATION")[

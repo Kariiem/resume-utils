@@ -36,6 +36,7 @@
   title,
   date,
   organization: none,
+  impact: none,
   url: none,
   project: false,
   body,
@@ -62,6 +63,11 @@
   #if organization != none {
     v(2pt)
     organization
+  }
+  // Optional italic line above the bullets: what the role added for users.
+  #if impact != none {
+    v(2pt)
+    emph(impact)
   }
   #v(4pt)
   #body
